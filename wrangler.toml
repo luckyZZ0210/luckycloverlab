@@ -1,0 +1,18 @@
+# Lucky Clover Lab site: static files served by a Cloudflare Worker at luckyzz.kr.
+# Deploy with: npx wrangler@3 deploy
+name = "luckycloverlab-site"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "."
+not_found_handling = "404-page"
+
+# Routes on the zone rather than custom domains: the zone's existing proxied DNS records
+# (imported from the old Vercel setup) stay as they are and the Worker answers in front of them.
+[[routes]]
+pattern = "luckyzz.kr/*"
+zone_name = "luckyzz.kr"
+
+[[routes]]
+pattern = "www.luckyzz.kr/*"
+zone_name = "luckyzz.kr"
